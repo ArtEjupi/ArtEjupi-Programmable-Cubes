@@ -5,3 +5,4 @@ __pycache__/
 results/iss_runs/*
 !results/iss_runs/summary.txt
 results/stuck_pos.npy
+results/runs_*/

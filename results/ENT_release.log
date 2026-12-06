@@ -1,0 +1,10 @@
+start correct=1453 cmds=7152 score=0.972978
+  release step (wrong AP 10 -> 9)
+[    89s] dig plan +0 (6 moves) -> correct=1453/1472 cmds=7158 score=0.972969
+[   168s] dig plan +1 (28 moves) -> correct=1454/1472 cmds=7186 score=0.973809
+  release step (wrong AP 8 -> 7)
+[   246s] dig plan +0 (2 moves) -> correct=1454/1472 cmds=7188 score=0.973806
+  release step (wrong AP 7 -> 6)
+[   344s] dig plan +0 (8 moves) -> correct=1454/1472 cmds=7196 score=0.973794
+  release step (wrong AP 6 -> 5)
+[   469s] dig plan +0 (2 moves) -> correct=1454/1472 cmds=7198 score=0.973792

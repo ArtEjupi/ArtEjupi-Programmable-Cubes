@@ -154,6 +154,43 @@ def dig_options(g, b, rng, args):
     return [(int(cells[i]), int(dist[i])) for i in list(own[:3]) + list(park)]
 
 
+def n_wrong_ap(g):
+    return int((wrong_mask(g) & g.aps()).sum())
+
+
+def try_release(g, args, rng):
+    """Move a misplaced leaf cube (non-articulation) hanging off misplaced
+    articulation cubes, so that those 'bridges' become movable.  Accepted if the
+    correct count rises, or stays equal while the number of misplaced
+    articulation cubes falls."""
+    n0, a0 = g.n_correct(), n_wrong_ap(g)
+    if a0 == 0:
+        return None
+    is_ap = g.aps()
+    wrong = wrong_mask(g)
+    leaves = [int(i) for i in np.where(wrong & ~is_ap)[0]]
+    rng.shuffle(leaves)
+    best = None
+    t0 = time.time()
+    for w in leaves:
+        if time.time() - t0 > args.dig_time:
+            break
+        for dest, d in dig_options(g, w, rng, args):
+            s = g.clone()
+            plan = []
+            path = s.path_to(w, dest, maxdepth=d)
+            if path is None:
+                continue
+            apply_path(s, w, path, plan)
+            fill_all_direct(s, plan, args.maxdepth)
+            gain, a1 = s.n_correct() - n0, n_wrong_ap(s)
+            if gain > 0 or (gain == 0 and a1 < a0):
+                val = gain * CUBE_VAL + (a0 - a1) * 50 - len(plan)
+                if best is None or val > best[0]:
+                    best = (val, gain, plan, s)
+    return best
+
+
 def try_pair_digs(g, args, rng):
     """Two consecutive digs around one hole, then direct fills."""
     n0 = g.n_correct()
@@ -220,6 +257,10 @@ def run(args):
         if k:
             print(f"  direct fills: {k}", flush=True)
         res = try_dig_plans(g, args, rng)
+        if res is None and args.release:
+            res = try_release(g, args, rng)
+            if res is not None:
+                print(f"  release step (wrong AP {n_wrong_ap(g)} -> {n_wrong_ap(res[3])})", flush=True)
         if res is None and args.pair:
             print("  single digs exhausted, trying pair digs", flush=True)
             res = try_pair_digs(g, args, rng)
@@ -255,6 +296,7 @@ if __name__ == "__main__":
     ap.add_argument("--dig-time", type=float, default=120)
     ap.add_argument("--first", action="store_true")
     ap.add_argument("--pair", action="store_true")
+    ap.add_argument("--release", action="store_true")
     ap.add_argument("--pair-time", type=float, default=1200)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--problem", default="Enterprise")

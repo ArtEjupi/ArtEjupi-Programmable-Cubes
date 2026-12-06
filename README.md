@@ -22,9 +22,9 @@ leaderboard (checked 2026-12-07).
 
 | Problem    | Cubes in place  | Commands | Fitness       | Would rank | Top 3 threshold |
 |------------|-----------------|---------:|---------------|:----------:|-----------------|
-| ISS        | 148 / 148       | 512      | **−0.988863** | 3rd        | −0.986427       |
-| JWST       | 599 / 643       | 2969     | **−0.897859** | 5th        | −0.978552       |
-| Enterprise | 1453 / 1472     | 7152     | **−0.972978** | 5th        | −0.979181       |
+| ISS        | 148 / 148       | 502      | **−0.989081** | 3rd        | −0.986427       |
+| JWST       | 642 / 643       | 3315     | **−0.982211** | **1st**    | −0.978552       |
+| Enterprise | 1454 / 1472     | 7186     | **−0.973809** | 4th        | −0.979181       |
 
 Best chromosomes: `results/best/ISS.npy`, `results/best/JWST.npy`, `results/best/Enterprise.npy`.
 

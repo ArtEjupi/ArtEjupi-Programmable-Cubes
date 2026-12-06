@@ -10,3 +10,6 @@ start correct=585 cmds=2753 score=0.870888
 [   228s] dig plan +1 (49 moves) -> correct=598/643 cmds=2954 score=0.895930
 [   258s] dig plan +1 (15 moves) -> correct=599/643 cmds=2969 score=0.897859
   single digs exhausted, trying pair digs
+[   743s] dig plan +1 (16 moves) -> correct=600/643 cmds=2985 score=0.899783
+  single digs exhausted, trying pair digs
+JWST PIPELINE DONE rc=127

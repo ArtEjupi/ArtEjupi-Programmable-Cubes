@@ -9,3 +9,5 @@ seed 5: best predicted 0.964075 cmds=557
 seed 13: best predicted 0.988689 cmds=520
 seed 16: best predicted 0.963031 cmds=605
 seed 24: best predicted 0.987862 cmds=558
+seed 23: best predicted 0.987188 cmds=589
+seed 31: best predicted 0.989081 cmds=502
