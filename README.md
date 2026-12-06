@@ -90,3 +90,14 @@ optimize_*.py, src/                          earlier random-search optimizer (ke
 - Enterprise and JWST: dig deeper (2+ blockers, longer parking paths) to place the last
   ~19 and ~44 cubes. About 9 more Enterprise cubes would already reach the Top 3.
 - ISS: fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
+
+## Submitting to ESA Optimize
+
+```bash
+python make_submissions.py      # writes submissions/{iss,jwst,enterprise}_submission.json
+```
+
+The script pads each solution to the full decision-vector length (`2·max_cmds + 1`),
+checks the bounds, confirms with the official UDP that the padded vector has the same
+fitness, and writes the file with ESA's `submission_helper.create_submission`. Upload the
+JSON files on the problem pages at optimize.esa.int (you have to be logged in).
