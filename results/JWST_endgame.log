@@ -8,3 +8,5 @@ start correct=585 cmds=2753 score=0.870888
 [   167s] dig plan +1 (12 moves) -> correct=596/643 cmds=2885 score=0.892259
 [   198s] dig plan +1 (20 moves) -> correct=597/643 cmds=2905 score=0.894164
 [   228s] dig plan +1 (49 moves) -> correct=598/643 cmds=2954 score=0.895930
+[   258s] dig plan +1 (15 moves) -> correct=599/643 cmds=2969 score=0.897859
+  single digs exhausted, trying pair digs
