@@ -1,0 +1,3 @@
+start correct=132 cmds=390 score=0.864533
+[     7s] dig plan +16 (144 moves) -> correct=148/148 cmds=534 score=0.988384
+best predicted 0.988384 cmds=534

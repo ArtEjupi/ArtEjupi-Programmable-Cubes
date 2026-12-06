@@ -1,0 +1,26 @@
+﻿initial correct=336
+[   48.0s] it=50 correct=386/1472 R=1087 cmds=50 score=0.043942 d=1 movers=467 allowed=871/998
+[  124.7s] it=100 correct=436/1472 R=1037 cmds=101 score=0.087883 d=2 movers=429 allowed=816/956
+[  172.0s] it=150 correct=486/1472 R=987 cmds=189 score=0.131770 d=2 movers=431 allowed=742/910
+[  222.6s] it=200 correct=536/1472 R=937 cmds=278 score=0.175656 d=1 movers=394 allowed=682/864
+[  272.7s] it=250 correct=586/1472 R=887 cmds=373 score=0.219533 d=2 movers=378 allowed=606/816
+[  324.1s] it=300 correct=636/1472 R=837 cmds=492 score=0.263376 d=2 movers=360 allowed=566/768
+[  378.0s] it=350 correct=686/1472 R=787 cmds=619 score=0.307207 d=2 movers=346 allowed=489/721
+[  427.1s] it=400 correct=736/1472 R=737 cmds=776 score=0.350995 d=4 movers=313 allowed=419/674
+[  469.8s] it=450 correct=786/1472 R=687 cmds=948 score=0.394762 d=4 movers=285 allowed=372/624
+[  511.6s] it=500 correct=836/1472 R=637 cmds=1149 score=0.438487 d=5 movers=256 allowed=333/583
+[  549.0s] it=550 correct=886/1472 R=587 cmds=1379 score=0.482170 d=6 movers=227 allowed=286/540
+[  579.5s] it=600 correct=936/1472 R=537 cmds=1620 score=0.525837 d=6 movers=199 allowed=248/493
+[  606.9s] it=650 correct=986/1472 R=487 cmds=1935 score=0.569397 d=7 movers=180 allowed=215/444
+[  630.8s] it=700 correct=1036/1472 R=437 cmds=2218 score=0.613004 d=7 movers=159 allowed=189/398
+[  651.2s] it=750 correct=1086/1472 R=387 cmds=2549 score=0.656541 d=9 movers=132 allowed=146/351
+[  670.0s] it=800 correct=1136/1472 R=337 cmds=2916 score=0.700027 d=7 movers=114 allowed=127/304
+[  686.1s] it=850 correct=1186/1472 R=287 cmds=3380 score=0.743373 d=11 movers=90 allowed=94/258
+[  699.3s] it=900 correct=1236/1472 R=237 cmds=3918 score=0.786613 d=13 movers=76 allowed=66/210
+[  708.4s] it=950 correct=1286/1472 R=187 cmds=4481 score=0.829816 d=8 movers=57 allowed=54/165
+[  713.6s] it=1000 correct=1336/1472 R=137 cmds=5301 score=0.872650 d=18 movers=43 allowed=33/118
+[  717.1s] it=1050 correct=1386/1472 R=87 cmds=6013 score=0.915639 d=4 movers=31 allowed=35/74
+stuck: R=46 empty holes=38 allowed=34 need_move=46 movable=18
+best predicted score 0.949947 at 6640 cmds; total cmds 6640
+saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\planner3_chromosome.npy
+OFFICIAL fitness -0.949947104851

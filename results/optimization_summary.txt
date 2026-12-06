@@ -1,0 +1,18 @@
+ESA Programmable Cubes - Enterprise
+Final locally verified result (2026-12-05)
+
+Normalized score: 0.307605446008... 
+Leaderboard objective / UDP fitness: -0.307605446009
+Cube match: 47.0109%
+Commands: 4011
+Connected: True
+Reachable cubes: 1472/1472
+
+Verification:
+- Official programmable_cubes_UDP.fitness() evaluator
+- Chromosome format and saved-fitness consistency test passed
+- BFS connectivity test passed (1472/1472)
+
+This is a local result only; no leaderboard submission was made.
+It is an improvement over the previous local score -0.136561471049,
+but remains below the public Top 6 and is not a Top 3 result.

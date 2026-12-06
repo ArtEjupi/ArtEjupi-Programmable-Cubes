@@ -1,0 +1,6 @@
+initial correct=22
+[    1.6s] it=50 correct=72/148 R=77 cmds=109 score=0.394454 d=3 movers=24 allowed=52/67
+[    2.4s] it=100 correct=122/148 R=27 cmds=295 score=0.787234 d=6 movers=7 allowed=21/25
+stuck: R=6 empty holes=5 allowed=5 need_move=6 movable=2
+best predicted score 0.942527 at 453 cmds; total cmds 453
+saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\iss_runs\g_7.npy

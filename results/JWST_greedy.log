@@ -1,0 +1,13 @@
+initial correct=143
+[   16.9s] it=50 correct=193/643 R=451 cmds=67 score=0.099681 d=2 movers=185 allowed=289/403
+[   34.7s] it=100 correct=243/643 R=401 cmds=181 score=0.199138 d=3 movers=158 allowed=223/361
+[   55.2s] it=150 correct=293/643 R=351 cmds=341 score=0.298376 d=3 movers=137 allowed=166/318
+[   73.9s] it=200 correct=343/643 R=301 cmds=564 score=0.397314 d=6 movers=103 allowed=109/275
+[   89.8s] it=250 correct=393/643 R=251 cmds=864 score=0.495885 d=9 movers=82 allowed=68/232
+[  100.6s] it=300 correct=443/643 R=201 cmds=1253 score=0.594032 d=5 movers=60 allowed=43/186
+[  107.8s] it=350 correct=493/643 R=151 cmds=1803 score=0.691412 d=7 movers=49 allowed=42/139
+[  111.6s] it=400 correct=543/643 R=101 cmds=2273 score=0.789174 d=3 movers=27 allowed=38/94
+stuck: R=58 empty holes=51 allowed=49 need_move=58 movable=16
+best predicted score 0.870888 at 2753 cmds; total cmds 2753
+saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\JWST_greedy.npy
+OFFICIAL fitness -0.870887562963
