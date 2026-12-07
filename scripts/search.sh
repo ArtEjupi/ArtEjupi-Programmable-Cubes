@@ -3,7 +3,7 @@
 # usage: [RELEASE=0] [DIG_TIME=s] scripts/search.sh PROBLEM STEP START N NOISE PAIR_TIME [INIT_CHROMOSOME INIT_CMDS]
 # The same script is used for ISS, JWST and Enterprise.
 cd "$(dirname "$0")/.."
-PY="/c/Users/Public/ProgrammableCubes/.venv/Scripts/python.exe"
+PY="${PYTHON:-python}"   # override with PYTHON=/path/to/python
 P=$1; W=$2; START=$3; N=$4; NOISE=${5:-1.5}; PT=${6:-600}; INIT=${7:-}; INITC=${8:-0}
 EXTRA=""; [ -n "$INIT" ] && EXTRA="--init $INIT --init-cmds $INITC"
 REL="--release"; [ "${RELEASE:-1}" = "0" ] && REL=""   # RELEASE=0 disables bridge release
