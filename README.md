@@ -23,7 +23,7 @@ leaderboard (checked 2026-12-07).
 | Problem    | Cubes in place  | Commands | Fitness       | Would rank | Top 3 threshold |
 |------------|-----------------|---------:|---------------|:----------:|-----------------|
 | ISS        | 148 / 148       | 502      | **−0.989081** | 3rd        | −0.986427       |
-| JWST       | 643 / 643       | 3495     | **−0.983353** | **1st**    | −0.978552       |
+| JWST       | 643 / 643       | 3467     | **−0.983487** | **1st**    | −0.978552       |
 | Enterprise | 1472 / 1472     | 7625     | **−0.989022** | **1st**    | −0.979181       |
 
 Best chromosomes: `results/best/ISS.npy`, `results/best/JWST.npy`, `results/best/Enterprise.npy`.
@@ -99,7 +99,7 @@ Only run settings (seed, noise, time limits, warm start) differ:
 | Problem    | Winning run                                                                  | then                      |
 |------------|------------------------------------------------------------------------------|---------------------------|
 | ISS        | `RELEASE=0 DIG_TIME=30 bash scripts/search.sh ISS 1 31 1 1.5 120`            | –                         |
-| JWST       | `RELEASE=0 bash scripts/search.sh JWST 1 1 1 1.5 600`                        | `planner/excavate.py`     |
+| JWST       | `RELEASE=0 bash scripts/search.sh JWST 1 1 1 1.5 600`                        | `excavate.py`, `prune.py` |
 | Enterprise | seed 102: `RELEASE=0 bash scripts/search.sh Enterprise 1 102 1 1.0 900`, then seed 409 warm-started from its first 3400 commands: `bash scripts/search.sh Enterprise 1 409 1 1.0 300 results/runs_Enterprise/g_102.npy 3400` | `planner/excavate.py` |
 
 The endgame steps have wall-clock limits (`--dig-time`, `--pair-time`), so on a slower or
