@@ -25,7 +25,9 @@ def _arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
-PROBLEM = _arg("--problem", "Enterprise")
+PROBLEM = _arg("--problem", None)
+if PROBLEM is None:
+    sys.exit("usage: --problem ISS|JWST|Enterprise is required")
 SETUP = json.loads((ROOT / "problems" / f"{PROBLEM}.json").read_text())
 D = ROOT / SETUP["path"]
 CUBE_VAL = 9 * SETUP["max_cmds"] / SETUP["num_cubes"]   # moves worth one correct cube
@@ -299,6 +301,6 @@ if __name__ == "__main__":
     ap.add_argument("--release", action="store_true")
     ap.add_argument("--pair-time", type=float, default=1200)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--problem", default="Enterprise")
+    ap.add_argument("--problem", required=True, choices=["ISS", "JWST", "Enterprise"])
     ap.add_argument("--verify", action="store_true")
     run(ap.parse_args())

@@ -110,7 +110,7 @@ def run(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--problem", default="ISS")
+    ap.add_argument("--problem", required=True, choices=["ISS", "JWST", "Enterprise"])
     ap.add_argument("--inp", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--window", type=int, default=30)

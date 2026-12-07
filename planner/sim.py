@@ -310,7 +310,7 @@ class Grid:
         return d, c
 
 
-def official_fitness(chromosome, problem="Enterprise"):
+def official_fitness(chromosome, problem):
     import os
     root = Path(__file__).resolve().parent.parent
     cwd = os.getcwd()

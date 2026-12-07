@@ -55,7 +55,7 @@ constructive planner in `planner/`:
 6. **Random restarts** (`scripts/search.sh`). `greedy2.py --noise` randomizes the choice
    between near-equal moves, so every seed reaches a different end state. Each seed then goes
    through the endgame. The best JWST (seed 1) and Enterprise (seed 409, warm-started from seed 102 with `--init`, finished by `excavate.py`) results came from
-   this search, and ISS (seed 31) from `scripts/iss_search.sh`.
+   this search, and ISS (seed 31) from the same script.
 7. **Excavation** (`planner/excavate.py`). For holes that are sealed in, a set of cubes
    around the hole is grown until it can be dug out and refilled in a valid order (the
    peel order with the exact pivot test, reversed). A misplaced cube that cannot move at all
@@ -89,6 +89,23 @@ python scripts/make_submissions.py           # -> submissions/*.json
 Rough run times on a 12-thread desktop: ISS takes seconds, JWST minutes, and Enterprise
 ~15–25 min for the greedy phase plus up to an hour for the endgame.
 
+## One solver for all three problems
+
+The code is identical for ISS, JWST and Enterprise: every script takes `--problem`
+(required) and reads the data and limits (cube count, `max_cmds`, `fitness_offset`)
+from `problems/<name>.json`. There is no problem-specific branch in `planner/`.
+Only run settings (seed, noise, time limits, warm start) differ:
+
+| Problem    | Winning run                                                                  | then                      |
+|------------|------------------------------------------------------------------------------|---------------------------|
+| ISS        | `RELEASE=0 DIG_TIME=30 bash scripts/search.sh ISS 1 31 1 1.5 120`            | –                         |
+| JWST       | `RELEASE=0 bash scripts/search.sh JWST 1 1 1 1.5 600`                        | `planner/excavate.py`     |
+| Enterprise | seed 102: `RELEASE=0 bash scripts/search.sh Enterprise 1 102 1 1.0 900`, then seed 409 warm-started from its first 3400 commands: `bash scripts/search.sh Enterprise 1 409 1 1.0 300 results/runs_Enterprise/g_102.npy 3400` | `planner/excavate.py` |
+
+The endgame steps have wall-clock limits (`--dig-time`, `--pair-time`), so on a slower or
+busier machine a run can end slightly differently; the saved chromosomes in `results/best/`
+are the reference results.
+
 ## Project structure
 
 ```
@@ -105,7 +122,7 @@ ProgrammableCubes/
 │   ├── greedy2.py             main constructive planner (shortest-path fills)
 │   ├── endgame.py             digging / relays / bridge release for the last cubes
 │   └── prune.py               removes redundant commands
-├── scripts/                   search.sh, iss_search.sh (random restarts), make_submissions.py
+├── scripts/                   search.sh (random restarts, all problems), make_submissions.py
 ├── analysis/                  diagnostics: analyze.py, diag2.py, diag_stuck.py, greedy_v1.py
 ├── tests/test_sim.py          simulator vs. official model on random commands
 ├── results/

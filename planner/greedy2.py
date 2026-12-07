@@ -19,7 +19,9 @@ def _arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
-PROBLEM = _arg("--problem", "Enterprise")
+PROBLEM = _arg("--problem", None)
+if PROBLEM is None:
+    sys.exit("usage: --problem ISS|JWST|Enterprise is required")
 SETUP = json.loads((ROOT / "problems" / f"{PROBLEM}.json").read_text())
 D = ROOT / SETUP["path"]
 CUBE_VAL = 9 * SETUP["max_cmds"] / SETUP["num_cubes"]   # moves worth one correct cube
@@ -178,7 +180,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results/planner2_chromosome.npy")
     ap.add_argument("--maxdepth", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--problem", default="Enterprise")
+    ap.add_argument("--problem", required=True, choices=["ISS", "JWST", "Enterprise"])
     ap.add_argument("--noise", type=float, default=0.0)
     ap.add_argument("--init", default="", help="chromosome to warm-start from")
     ap.add_argument("--init-cmds", type=int, default=0, help="how many of its commands to replay (0 = all)")

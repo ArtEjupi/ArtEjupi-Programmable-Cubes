@@ -113,7 +113,7 @@ def run(args):
     np.save(out, chrom)
     print("saved", out)
     if args.verify:
-        f = official_fitness(chrom)
+        f = official_fitness(chrom, "Enterprise")
         print(f"OFFICIAL fitness {f:.12f}")
 
 
