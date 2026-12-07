@@ -24,7 +24,7 @@ leaderboard (checked 2026-12-07).
 |------------|-----------------|---------:|---------------|:----------:|-----------------|
 | ISS        | 148 / 148       | 502      | **−0.989081** | 3rd        | −0.986427       |
 | JWST       | 642 / 643       | 3315     | **−0.982211** | **1st**    | −0.978552       |
-| Enterprise | 1467 / 1472     | 7265     | **−0.985139** | **2nd**    | −0.979181       |
+| Enterprise | 1470 / 1472     | 7365     | **−0.987636** | **1st**    | −0.979181       |
 
 Best chromosomes: `results/best/ISS.npy`, `results/best/JWST.npy`, `results/best/Enterprise.npy`.
 
@@ -54,7 +54,7 @@ constructive planner in `planner/`:
    points) are moved away until the bridges themselves can move.
 6. **Random restarts** (`scripts/search.sh`). `greedy2.py --noise` randomizes the choice
    between near-equal moves, so every seed reaches a different end state. Each seed then goes
-   through the endgame. The best JWST (seed 1) and Enterprise (seed 102) results came from
+   through the endgame. The best JWST (seed 1) and Enterprise (seed 401, warm-started from seed 102 with `--init`) results came from
    this search, and ISS (seed 31) from `scripts/iss_search.sh`.
 7. **Post-processing.** `planner/prune.py` deletes redundant commands.
 
@@ -75,6 +75,8 @@ python planner/prune.py   --problem ISS --inp results/archive/ISS_endgame.npy \
 
 # random-restart search: PROBLEM STEP START N NOISE PAIR_TIME (run several in parallel)
 bash scripts/search.sh Enterprise 1 101 10 1.0 900   # -> results/runs_Enterprise/
+# warm start: replay the first 3400 commands of an earlier run, randomize the rest
+bash scripts/search.sh Enterprise 1 401 10 1.0 300 results/archive/ent_warm_g102.npy 3400
 
 python scripts/make_submissions.py           # -> submissions/*.json
 ```
@@ -113,8 +115,7 @@ ProgrammableCubes/
 
 ## Next steps
 
-- Enterprise (2nd): one more cube in place, or fewer commands, would beat 1st place
-  (−0.986096). More seeds of `scripts/search.sh` are the most promising route.
+- Enterprise (1st): 2 cubes still misplaced; more warm-started seeds could widen the lead.
 - JWST (1st): 1 cube still misplaced; placing it would widen the lead.
 - ISS (3rd): fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
 - Nothing has been submitted yet: upload `submissions/*.json` on optimize.esa.int.

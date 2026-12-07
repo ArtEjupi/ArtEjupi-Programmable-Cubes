@@ -45,6 +45,15 @@ class Planner:
         self.removed = np.zeros(SHAPE, dtype=np.bool_)
         self.cmds = []
         self.rng = np.random.default_rng(args.seed)
+        if args.init:
+            # warm start: replay the first --init-cmds commands of an earlier run
+            ch = np.load(ROOT / args.init)
+            end = int(np.where(ch == -1)[0][0]) // 2
+            k = min(end, args.init_cmds) if args.init_cmds > 0 else end
+            for j in range(k):
+                i, m = int(ch[2 * j]), int(ch[2 * j + 1])
+                if self.g.try_move(i, m):
+                    self.cmds.append((i, m))
 
     # ------------------------------------------------------------ R set
     def occupant_type(self):
@@ -94,7 +103,7 @@ class Planner:
         n = g.n
         t0 = time.time()
         print(f"initial correct={g.n_correct()}", flush=True)
-        best = (score(g.n_correct(), 0, n), 0)
+        best = (score(g.n_correct(), len(self.cmds), n), len(self.cmds))
         it_no = 0
         while True:
             it_no += 1
@@ -171,5 +180,7 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--problem", default="Enterprise")
     ap.add_argument("--noise", type=float, default=0.0)
+    ap.add_argument("--init", default="", help="chromosome to warm-start from")
+    ap.add_argument("--init-cmds", type=int, default=0, help="how many of its commands to replay (0 = all)")
     ap.add_argument("--verify", action="store_true")
     Planner(ap.parse_args()).run()
