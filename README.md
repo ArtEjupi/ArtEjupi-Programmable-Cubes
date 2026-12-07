@@ -16,7 +16,7 @@ fitness = −(score − offset) / (1 − offset)          # more negative is bet
 ## Current results
 
 All numbers below were produced by the **official** `programmable_cubes_UDP.fitness()`
-(`python verify_all.py`). The solutions have **not** been submitted to the leaderboard yet;
+(`python main.py`). The solutions have **not** been submitted to the leaderboard yet;
 "position" is where the score would land among each user's best score on the public
 leaderboard (checked 2026-12-07).
 
@@ -36,7 +36,7 @@ constructive planner in `planner/`:
 
 1. **Exact fast simulator** (`planner/sim.py`). A dense 3D id-grid replaces the
    official distance lists. It reproduces the official rules exactly (first matching
-   pivot pattern, non-articulation check). `planner/test_sim.py` checks it against the
+   pivot pattern, non-articulation check). `tests/test_sim.py` checks it against the
    official model on thousands of random commands.
 2. **Single-cube path planning.** If the moving cube is not an articulation point, the rest of the
    ensemble is fixed and connected, so a BFS over that cube's legal pivots gives the
@@ -52,51 +52,69 @@ constructive planner in `planner/`:
    Single digs first, then pairs of digs.
    With `--release`, misplaced cubes hanging off misplaced "bridge" cubes (articulation
    points) are moved away until the bridges themselves can move.
-6. **Random restarts** (`planner/search.sh`). `greedy2.py --noise` randomizes the choice
+6. **Random restarts** (`scripts/search.sh`). `greedy2.py --noise` randomizes the choice
    between near-equal moves, so every seed reaches a different end state. Each seed then goes
    through the endgame. The best JWST (seed 1) and Enterprise (seed 102) results came from
-   this search, and ISS (seed 31) from `planner/iss_search.sh`.
+   this search, and ISS (seed 31) from `scripts/iss_search.sh`.
 7. **Post-processing.** `planner/prune.py` deletes redundant commands.
 
 ## Usage
 
 ```bash
-python -m pip install -r requirements.txt   # numpy, numba, matplotlib; scipy for planner/analyze.py
+python -m pip install -r requirements.txt   # numpy, numba, matplotlib, scipy
 
-python verify_all.py                         # official fitness of results/best/*.npy
+python main.py                               # official fitness of results/best/*.npy
+python tests/test_sim.py 3000                # simulator == official model
 
 # full pipeline for one problem (ISS | JWST | Enterprise)
-python planner/greedy2.py --problem ISS --out results/ISS_greedy.npy --verify
-python planner/endgame.py --problem ISS --inp results/ISS_greedy.npy \
-                          --out results/ISS_endgame.npy --release --pair --verify
+python planner/greedy2.py --problem ISS --out results/archive/ISS_greedy.npy --verify
+python planner/endgame.py --problem ISS --inp results/archive/ISS_greedy.npy \
+                          --out results/archive/ISS_endgame.npy --release --pair --verify
+python planner/prune.py   --problem ISS --inp results/archive/ISS_endgame.npy \
+                          --out results/archive/ISS_pruned.npy --verify
 
 # random-restart search: PROBLEM STEP START N NOISE PAIR_TIME (run several in parallel)
-bash planner/search.sh Enterprise 1 101 10 1.0 900   # -> results/runs_Enterprise/, summary in stdout
+bash scripts/search.sh Enterprise 1 101 10 1.0 900   # -> results/runs_Enterprise/
 
-python planner/prune.py --problem ISS --inp results/ISS_endgame.npy --out results/ISS_pruned.npy --verify
-python planner/test_sim.py 3000              # simulator == official model
+python scripts/make_submissions.py           # -> submissions/*.json
 ```
 
 Rough run times on a 12-thread desktop: ISS takes seconds, JWST minutes, and Enterprise
-~15 min for the greedy phase plus up to an hour for the endgame.
+~15–25 min for the greedy phase plus up to an hour for the endgame.
 
-## Layout
+## Project structure
 
 ```
-programmable_cubes_UDP.py, CubeMoveset.py   official ESA evaluator and move set
-problems/*.json, data/<problem>/*.npy        problem definitions (data from github.com/esa/SpOC3)
-planner/                                     constructive solver (this work)
-results/best/                                best chromosome per problem
-results/                                     intermediate chromosomes and solver logs
-verify_all.py                                official verification of results/best
-main.py, verify_official.py                  Enterprise-only checks of results/best_chromosome.npy
-optimize_*.py, src/                          earlier random-search optimizer (kept for reference)
+ProgrammableCubes/
+├── main.py                    entry point: verifies results/best/*.npy with the official UDP
+├── programmable_cubes_UDP.py  official ESA evaluator (unchanged)
+├── CubeMoveset.py             official ESA pivot move set (unchanged)
+├── submission_helper.py       official ESA submission helper (unchanged)
+├── problems/                  problem settings (ISS, JWST, Enterprise .json)
+├── data/{ISS,JWST,Enterprise} initial / target configurations (from github.com/esa/SpOC3)
+├── planner/                   the solver
+│   ├── sim.py                 fast grid simulator, identical to the official rules
+│   ├── peel.py                fill-order feasibility (exact pivot-pattern entry test)
+│   ├── greedy2.py             main constructive planner (shortest-path fills)
+│   ├── endgame.py             digging / relays / bridge release for the last cubes
+│   └── prune.py               removes redundant commands
+├── scripts/                   search.sh, iss_search.sh (random restarts), make_submissions.py
+├── analysis/                  diagnostics: analyze.py, diag2.py, diag_stuck.py, greedy_v1.py
+├── tests/test_sim.py          simulator vs. official model on random commands
+├── results/
+│   ├── best/                  best chromosome per problem (the deliverable)
+│   └── logs/                  solver logs of the winning runs (provenance)
+├── submissions/               ESA Optimize upload files
+└── legacy/                    first approach: random local search (−0.31 on Enterprise),
+                               kept for reference; run from inside legacy/
 ```
+
+`results/archive/` and `results/runs_*/` hold intermediate output and are not tracked in git.
 
 ## Next steps
 
 - Enterprise (2nd): one more cube in place, or fewer commands, would beat 1st place
-  (−0.986096). More seeds of `planner/search.sh` are the most promising route.
+  (−0.986096). More seeds of `scripts/search.sh` are the most promising route.
 - JWST (1st): 1 cube still misplaced; placing it would widen the lead.
 - ISS (3rd): fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
 - Nothing has been submitted yet: upload `submissions/*.json` on optimize.esa.int.
@@ -104,7 +122,7 @@ optimize_*.py, src/                          earlier random-search optimizer (ke
 ## Submitting to ESA Optimize
 
 ```bash
-python make_submissions.py      # writes submissions/{iss,jwst,enterprise}_submission.json
+python scripts/make_submissions.py   # writes submissions/{iss,jwst,enterprise}_submission.json
 ```
 
 The script pads each solution to the full decision-vector length (`2·max_cmds + 1`),

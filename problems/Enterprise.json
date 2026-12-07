@@ -1,5 +1,5 @@
 {
-  "path": "data/enterprise",
+  "path": "data/Enterprise",
   "plot_dim": 50,
   "max_cmds": 100000,
   "num_cubes": 1472,

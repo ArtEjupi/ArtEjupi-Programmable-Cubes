@@ -1,1 +1,0 @@
-seed 1: best predicted 0.982211 cmds=3315 | greedy: best predicted score 0.978354 at 3285 cmds; total cmds 3285

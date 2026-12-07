@@ -1,0 +1,26 @@
+initial correct=336
+[  126.4s] it=50 correct=386/1472 R=1087 cmds=50 score=0.043942 d=1 movers=526 allowed=878/996
+[  259.3s] it=100 correct=436/1472 R=1037 cmds=104 score=0.087878 d=2 movers=453 allowed=812/953
+[  365.4s] it=150 correct=486/1472 R=987 cmds=195 score=0.131762 d=2 movers=435 allowed=734/904
+[  491.5s] it=200 correct=536/1472 R=937 cmds=278 score=0.175656 d=1 movers=401 allowed=655/858
+[  649.9s] it=250 correct=586/1472 R=887 cmds=363 score=0.219548 d=2 movers=379 allowed=598/817
+[  750.9s] it=300 correct=636/1472 R=837 cmds=481 score=0.263392 d=2 movers=367 allowed=538/771
+[  851.4s] it=350 correct=686/1472 R=787 cmds=621 score=0.307205 d=2 movers=335 allowed=461/725
+[  940.8s] it=400 correct=736/1472 R=737 cmds=784 score=0.350984 d=4 movers=306 allowed=404/678
+[ 1021.5s] it=450 correct=786/1472 R=687 cmds=959 score=0.394746 d=4 movers=275 allowed=366/633
+[ 1093.8s] it=500 correct=836/1472 R=637 cmds=1166 score=0.438462 d=5 movers=255 allowed=314/587
+[ 1157.5s] it=550 correct=886/1472 R=587 cmds=1397 score=0.482144 d=6 movers=232 allowed=280/542
+[ 1213.4s] it=600 correct=936/1472 R=537 cmds=1635 score=0.525815 d=5 movers=206 allowed=226/493
+[ 1260.8s] it=650 correct=986/1472 R=487 cmds=1906 score=0.569439 d=4 movers=181 allowed=198/449
+[ 1304.2s] it=700 correct=1036/1472 R=437 cmds=2193 score=0.613040 d=7 movers=149 allowed=174/402
+[ 1339.7s] it=750 correct=1086/1472 R=387 cmds=2534 score=0.656563 d=9 movers=130 allowed=149/353
+[ 1367.8s] it=800 correct=1136/1472 R=337 cmds=2952 score=0.699975 d=9 movers=105 allowed=126/309
+[ 1390.1s] it=850 correct=1186/1472 R=287 cmds=3399 score=0.743346 d=10 movers=82 allowed=94/261
+[ 1407.2s] it=900 correct=1236/1472 R=237 cmds=3914 score=0.786618 d=8 movers=66 allowed=76/214
+[ 1419.1s] it=950 correct=1286/1472 R=187 cmds=4423 score=0.829900 d=14 movers=50 allowed=46/167
+[ 1427.5s] it=1000 correct=1336/1472 R=137 cmds=5102 score=0.872936 d=10 movers=36 allowed=32/121
+[ 1432.2s] it=1050 correct=1386/1472 R=87 cmds=5732 score=0.916043 d=28 movers=20 allowed=21/78
+[ 1434.1s] it=1100 correct=1436/1472 R=37 cmds=6435 score=0.959045 d=25 movers=9 allowed=13/33
+stuck: R=13 empty holes=11 allowed=10 need_move=13 movable=3
+best predicted score 0.978462 at 7011 cmds; total cmds 7011
+saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\runs_Enterprise\g_102.npy

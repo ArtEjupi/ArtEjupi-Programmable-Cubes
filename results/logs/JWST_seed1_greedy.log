@@ -1,0 +1,13 @@
+initial correct=143
+[   33.9s] it=50 correct=193/643 R=451 cmds=66 score=0.099686 d=2 movers=198 allowed=305/401
+[   69.6s] it=100 correct=243/643 R=401 cmds=187 score=0.199109 d=3 movers=166 allowed=222/358
+[  125.3s] it=150 correct=293/643 R=351 cmds=345 score=0.298357 d=3 movers=132 allowed=157/317
+[  171.8s] it=200 correct=343/643 R=301 cmds=558 score=0.397342 d=6 movers=114 allowed=100/269
+[  212.6s] it=250 correct=393/643 R=251 cmds=855 score=0.495928 d=8 movers=96 allowed=63/223
+[  245.9s] it=300 correct=443/643 R=201 cmds=1261 score=0.593994 d=12 movers=75 allowed=50/181
+[  260.7s] it=350 correct=493/643 R=151 cmds=1750 score=0.691665 d=8 movers=48 allowed=28/135
+[  268.7s] it=400 correct=543/643 R=101 cmds=2270 score=0.789188 d=12 movers=25 allowed=14/93
+[  271.3s] it=450 correct=593/643 R=51 cmds=2791 score=0.886707 d=4 movers=10 allowed=15/48
+stuck: R=3 empty holes=3 allowed=3 need_move=3 movable=2
+best predicted score 0.978354 at 3285 cmds; total cmds 3285
+saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\runs_JWST\g_1.npy

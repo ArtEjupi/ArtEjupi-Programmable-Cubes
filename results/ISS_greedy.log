@@ -1,7 +1,0 @@
-initial correct=22
-[    0.8s] it=50 correct=72/148 R=77 cmds=109 score=0.394454 d=4 movers=28 allowed=44/63
-[    1.2s] it=100 correct=122/148 R=27 cmds=329 score=0.786494 d=5 movers=8 allowed=19/26
-stuck: R=8 empty holes=7 allowed=5 need_move=8 movable=1
-best predicted score 0.926372 at 466 cmds; total cmds 466
-saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\ISS_greedy.npy
-OFFICIAL fitness -0.926371546149

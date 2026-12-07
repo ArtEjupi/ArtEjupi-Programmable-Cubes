@@ -1,6 +1,0 @@
-start correct=140 cmds=466 score=0.926372
-[     2s] dig plan +3 (37 moves) -> correct=143/148 cmds=503 score=0.949376
-[     3s] dig plan +5 (51 moves) -> correct=148/148 cmds=554 score=0.987949
-best predicted 0.987949 cmds=554
-OFFICIAL fitness -0.987949441505
-ISS PIPELINE DONE rc=0
