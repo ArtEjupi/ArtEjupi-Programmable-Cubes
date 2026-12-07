@@ -50,8 +50,13 @@ constructive planner in `planner/`:
    blocking cubes (even correct ones) are parked or relayed, the hole is filled, and the
    dug cell is refilled. Plans are accepted only if the number of correct cubes rises.
    Single digs first, then pairs of digs.
-6. **Post-processing.** `planner/prune.py` deletes redundant commands.
-   `planner/iss_search.sh` runs random restarts (`--noise`) to find shorter solutions.
+   With `--release`, misplaced cubes hanging off misplaced "bridge" cubes (articulation
+   points) are moved away until the bridges themselves can move.
+6. **Random restarts** (`planner/search.sh`). `greedy2.py --noise` randomizes the choice
+   between near-equal moves, so every seed reaches a different end state. Each seed then goes
+   through the endgame. The best JWST (seed 1) and Enterprise (seed 102) results came from
+   this search, and ISS (seed 31) from `planner/iss_search.sh`.
+7. **Post-processing.** `planner/prune.py` deletes redundant commands.
 
 ## Usage
 
@@ -63,7 +68,10 @@ python verify_all.py                         # official fitness of results/best/
 # full pipeline for one problem (ISS | JWST | Enterprise)
 python planner/greedy2.py --problem ISS --out results/ISS_greedy.npy --verify
 python planner/endgame.py --problem ISS --inp results/ISS_greedy.npy \
-                          --out results/ISS_endgame.npy --pair --verify
+                          --out results/ISS_endgame.npy --release --pair --verify
+
+# random-restart search: PROBLEM STEP START N NOISE PAIR_TIME (run several in parallel)
+bash planner/search.sh Enterprise 1 101 10 1.0 900   # -> results/runs_Enterprise/, summary in stdout
 
 python planner/prune.py --problem ISS --inp results/ISS_endgame.npy --out results/ISS_pruned.npy --verify
 python planner/test_sim.py 3000              # simulator == official model
@@ -87,9 +95,11 @@ optimize_*.py, src/                          earlier random-search optimizer (ke
 
 ## Next steps
 
-- Enterprise and JWST: dig deeper (2+ blockers, longer parking paths) to place the last
-  ~19 and ~44 cubes. About 9 more Enterprise cubes would already reach the Top 3.
-- ISS: fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
+- Enterprise (2nd): one more cube in place, or fewer commands, would beat 1st place
+  (−0.986096). More seeds of `planner/search.sh` are the most promising route.
+- JWST (1st): 1 cube still misplaced; placing it would widen the lead.
+- ISS (3rd): fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
+- Nothing has been submitted yet: upload `submissions/*.json` on optimize.esa.int.
 
 ## Submitting to ESA Optimize
 
