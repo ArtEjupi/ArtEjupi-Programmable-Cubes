@@ -31,11 +31,11 @@ Kromozomet më të mira: `results/best/ISS.npy`, `results/best/JWST.npy`, `resul
 
 ## Notebook (Kaggle)
 
-[`notebooks/programmable_cubes_kaggle.ipynb`](notebooks/programmable_cubes_kaggle.ipynb)
+[`programmablecubes-notebook.ipynb`](programmablecubes-notebook.ipynb)
 përmbledh gjithë projektin në një vend: verifikimin zyrtar të të tre zgjidhjeve, krahasimin
 me leaderboard-in, figurat 3D (forma fillestare dhe rezultati), shpjegimin e metodës, një
-demonstrim që e zgjidh ISS nga zero dhe testin e simulatorit. Në GitHub shfaqet me
-rezultatet e ekzekutimit.
+demonstrim që e zgjidh ISS nga zero dhe testin e simulatorit. Është ekzekutuar në Kaggle
+dhe në GitHub shfaqet me rezultatet e ekzekutimit.
 
 **Në Kaggle:** *Create → New Notebook → File → Import Notebook*, zgjidh skedarin
 `.ipynb`, aktivizo *Settings → Internet → On* dhe kliko *Run All*. Notebook-u e klonon
@@ -128,6 +128,7 @@ Kromozomet e ruajtura te `results/best/` janë rezultatet referuese.
 ```
 ProgrammableCubes/
 ├── main.py                    pika hyrëse: verifikon results/best/*.npy me UDP-në zyrtare
+├── programmablecubes-notebook.ipynb  notebook-u i ekzekutuar në Kaggle
 ├── programmable_cubes_UDP.py  vlerësuesi zyrtar i ESA-s (i pandryshuar)
 ├── CubeMoveset.py             grupi zyrtar i lëvizjeve të ESA-s (i pandryshuar)
 ├── submission_helper.py       ndihmësi zyrtar i ESA-s për dorëzim (i pandryshuar)
@@ -141,7 +142,6 @@ ProgrammableCubes/
 │   ├── excavate.py            gërmimi i vrimave të mbyllura dhe lirimi i kubeve të ngecura
 │   └── prune.py               heq komandat e tepërta
 ├── scripts/                   search.sh (kërkimi me seed, për të gjitha problemet), make_submissions.py
-├── notebooks/                 notebook-u për Kaggle (me rezultatet e ekzekutimit)
 ├── analysis/                  diagnostikim: analyze.py, diag2.py, diag_stuck.py, greedy_v1.py
 ├── tests/test_sim.py          simulatori kundrejt modelit zyrtar mbi komanda të rastësishme
 ├── results/
