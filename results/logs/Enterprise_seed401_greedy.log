@@ -1,9 +1,0 @@
-initial correct=1186
-[   14.3s] it=50 correct=1236/1472 R=237 cmds=3945 score=0.786574 d=15 movers=62 allowed=76/216
-[   24.9s] it=100 correct=1286/1472 R=187 cmds=4456 score=0.829852 d=15 movers=51 allowed=50/168
-[   32.8s] it=150 correct=1336/1472 R=137 cmds=5105 score=0.872932 d=4 movers=38 allowed=32/121
-[   37.0s] it=200 correct=1386/1472 R=87 cmds=5723 score=0.916056 d=19 movers=22 allowed=22/78
-[   39.2s] it=250 correct=1436/1472 R=37 cmds=6440 score=0.959038 d=6 movers=9 allowed=13/34
-stuck: R=10 empty holes=9 allowed=9 need_move=10 movable=2
-best predicted score 0.981002 at 7081 cmds; total cmds 7081
-saved C:\Users\Admin\Desktop\New folder (2)\ProgrammableCubes\results\runs_Enterprise\g_401.npy

@@ -1,0 +1,5 @@
+start correct=1469/1472 cmds=7170 score=0.987036
+[    13s] excavation (dug 3) +1 in 55 moves -> correct=1470/1472 cmds=7225 score=0.987837
+[    24s] excavation (dug 2) +1 in 49 moves -> correct=1471/1472 cmds=7274 score=0.988647
+[    36s] excavation (dug 20) +1 in 351 moves -> correct=1472/1472 cmds=7625 score=0.989022
+best predicted 0.989022 cmds=7625

@@ -1,0 +1,15 @@
+start correct=1463 cmds=7074 score=0.981893
+[    12s] dig plan +4 (24 moves) -> correct=1467/1472 cmds=7098 score=0.985379
+  release step (wrong AP 3 -> 2)
+[    19s] dig plan +0 (4 moves) -> correct=1467/1472 cmds=7102 score=0.985373
+  release step (wrong AP 2 -> 1)
+[    27s] dig plan +0 (2 moves) -> correct=1467/1472 cmds=7104 score=0.985371
+  release step (wrong AP 1 -> 0)
+[    38s] dig plan +0 (10 moves) -> correct=1467/1472 cmds=7114 score=0.985356
+  single digs exhausted, trying pair digs
+[   450s] dig plan +1 (28 moves) -> correct=1468/1472 cmds=7142 score=0.986196
+  single digs exhausted, trying pair digs
+[  1723s] dig plan +1 (28 moves) -> correct=1469/1472 cmds=7170 score=0.987036
+  single digs exhausted, trying pair digs
+no dig plan found
+best predicted 0.987036 cmds=7170

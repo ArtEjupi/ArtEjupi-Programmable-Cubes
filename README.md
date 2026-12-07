@@ -24,7 +24,7 @@ leaderboard (checked 2026-12-07).
 |------------|-----------------|---------:|---------------|:----------:|-----------------|
 | ISS        | 148 / 148       | 502      | **−0.989081** | 3rd        | −0.986427       |
 | JWST       | 643 / 643       | 3495     | **−0.983353** | **1st**    | −0.978552       |
-| Enterprise | 1471 / 1472     | 7650     | **−0.988106** | **1st**    | −0.979181       |
+| Enterprise | 1472 / 1472     | 7625     | **−0.989022** | **1st**    | −0.979181       |
 
 Best chromosomes: `results/best/ISS.npy`, `results/best/JWST.npy`, `results/best/Enterprise.npy`.
 
@@ -54,13 +54,13 @@ constructive planner in `planner/`:
    points) are moved away until the bridges themselves can move.
 6. **Random restarts** (`scripts/search.sh`). `greedy2.py --noise` randomizes the choice
    between near-equal moves, so every seed reaches a different end state. Each seed then goes
-   through the endgame. The best JWST (seed 1) and Enterprise (seed 401, warm-started from seed 102 with `--init`) results came from
+   through the endgame. The best JWST (seed 1) and Enterprise (seed 409, warm-started from seed 102 with `--init`, finished by `excavate.py`) results came from
    this search, and ISS (seed 31) from `scripts/iss_search.sh`.
 7. **Excavation** (`planner/excavate.py`). For holes that are sealed in, a set of cubes
    around the hole is grown until it can be dug out and refilled in a valid order (the
    peel order with the exact pivot test, reversed). A misplaced cube that cannot move at all
-   is first freed by moving a neighbour ("unstick"). This placed the last JWST cube and one
-   more Enterprise cube.
+   is first freed by moving a neighbour ("unstick"). This placed the last JWST cube and the last
+   Enterprise cubes.
 8. **Post-processing.** `planner/prune.py` deletes redundant commands.
 
 ## Usage
@@ -120,8 +120,7 @@ ProgrammableCubes/
 
 ## Next steps
 
-- Enterprise (1st): 1 cube still misplaced. Its target cell is a corner of a sealed 48-cell
-  cavity inside the ship, closed by one-cube-thick plates that cannot be opened by pivots.
+- Enterprise (1st): all 1472 cubes in place.
 - JWST (1st): all 643 cubes in place.
 - ISS (3rd): fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
 - Nothing has been submitted yet: upload `submissions/*.json` on optimize.esa.int.
