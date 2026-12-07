@@ -16,9 +16,8 @@ fitness = −(score − offset) / (1 − offset)          # more negative is bet
 ## Current results
 
 All numbers below were produced by the **official** `programmable_cubes_UDP.fitness()`
-(`python main.py`). The solutions have **not** been submitted to the leaderboard yet;
-"position" is where the score would land among each user's best score on the public
-leaderboard (checked 2026-12-07).
+(`python main.py`). The solutions were not uploaded to ESA Optimize; "Would rank" compares
+each score with the best score of every user on the public leaderboard (checked 2026-12-07).
 
 | Problem    | Cubes in place  | Commands | Fitness       | Would rank | Top 3 threshold |
 |------------|-----------------|---------:|---------------|:----------:|-----------------|
@@ -128,7 +127,7 @@ ProgrammableCubes/
 ├── results/
 │   ├── best/                  best chromosome per problem (the deliverable)
 │   └── logs/                  solver logs of the winning runs (provenance)
-├── submissions/               ESA Optimize upload files
+├── submissions/               solutions in ESA Optimize's upload format
 └── legacy/                    first approach: random local search (−0.31 on Enterprise),
                                kept for reference; run from inside legacy/
 ```
@@ -140,9 +139,8 @@ ProgrammableCubes/
 - Enterprise (1st): all 1472 cubes in place.
 - JWST (1st): all 643 cubes in place.
 - ISS (3rd): fewer commands with every cube still in place (≤ 445 for 2nd place, ≤ 404 for 1st).
-- Nothing has been submitted yet: upload `submissions/*.json` on optimize.esa.int.
 
-## Submitting to ESA Optimize
+## ESA Optimize submission format
 
 ```bash
 python scripts/make_submissions.py   # writes submissions/{iss,jwst,enterprise}_submission.json
@@ -150,5 +148,5 @@ python scripts/make_submissions.py   # writes submissions/{iss,jwst,enterprise}_
 
 The script pads each solution to the full decision-vector length (`2·max_cmds + 1`),
 checks the bounds, confirms with the official UDP that the padded vector has the same
-fitness, and writes the file with ESA's `submission_helper.create_submission`. Upload the
-JSON files on the problem pages at optimize.esa.int (you have to be logged in).
+fitness, and writes the file with ESA's `submission_helper.create_submission`. The files
+are in the format the platform accepts; they have not been uploaded.
