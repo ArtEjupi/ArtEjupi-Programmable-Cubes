@@ -42,6 +42,12 @@ dhe në GitHub shfaqet me rezultatet e ekzekutimit.
 vetë këtë repository. S'ka nevojë për instalime, sepse numpy, numba, matplotlib dhe scipy
 janë tashmë në Kaggle.
 
+## Dokumentimi teknik
+
+Raporti i plotë i projektit (në shqip), me përshkrimin e problemit, arkitekturën, algoritmet,
+verifikimin dhe rezultatet: [`docs/Raport_Programmable_Cubes.docx`](docs/Raport_Programmable_Cubes.docx)
+(Word) dhe [`docs/Raport_Programmable_Cubes.pdf`](docs/Raport_Programmable_Cubes.pdf) (PDF).
+
 ## Si funksionon
 
 Versionet e para të projektit përdornin kërkim lokal të rastësishëm (*simulated annealing*
@@ -129,6 +135,7 @@ Kromozomet e ruajtura te `results/best/` janë rezultatet referuese.
 ProgrammableCubes/
 ├── main.py                    pika hyrëse: verifikon results/best/*.npy me UDP-në zyrtare
 ├── programmablecubes-notebook.ipynb  notebook-u i ekzekutuar në Kaggle
+├── docs/                      raporti teknik (Word dhe PDF)
 ├── programmable_cubes_UDP.py  vlerësuesi zyrtar i ESA-s (i pandryshuar)
 ├── CubeMoveset.py             grupi zyrtar i lëvizjeve të ESA-s (i pandryshuar)
 ├── submission_helper.py       ndihmësi zyrtar i ESA-s për dorëzim (i pandryshuar)
