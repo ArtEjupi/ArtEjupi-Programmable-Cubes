@@ -1,0 +1,68 @@
+[
+  {
+    "problem": "ISS",
+    "rows": [
+      {
+        "algoritmi": "Pa lëvizje",
+        "kube": 22,
+        "n": 148,
+        "komanda": 0,
+        "fitness": 0.0,
+        "koha_s": 0.0,
+        "shenim": ""
+      },
+      {
+        "algoritmi": "Kërkim i rastësishëm",
+        "kube": 52,
+        "n": 148,
+        "komanda": 140,
+        "fitness": -0.2350499706055262,
+        "koha_s": 20.00008201599121,
+        "shenim": "buxhet 20 s"
+      },
+      {
+        "algoritmi": "Greedy (greedy2.py)",
+        "kube": 140,
+        "n": 148,
+        "komanda": 466,
+        "fitness": -0.9263715461493239,
+        "koha_s": 3.4423704147338867,
+        "shenim": ""
+      },
+      {
+        "algoritmi": "Greedy + endgame",
+        "kube": 148,
+        "n": 148,
+        "komanda": 554,
+        "fitness": -0.9879494415049971,
+        "koha_s": 8.50798511505127,
+        "shenim": ""
+      },
+      {
+        "algoritmi": "Greedy + endgame + gërmim",
+        "kube": 148,
+        "n": 148,
+        "komanda": 554,
+        "fitness": -0.9879494415049971,
+        "koha_s": 10.673536539077759,
+        "shenim": ""
+      },
+      {
+        "algoritmi": "Zgjidhja më e mirë (kërkim me seed)",
+        "kube": 148,
+        "n": 148,
+        "komanda": 502,
+        "fitness": -0.9890805408583186,
+        "koha_s": NaN,
+        "shenim": "shumë seed paralelisht + gërmim + pastrim"
+      }
+    ],
+    "sim_ours_us": 7.899761199951172,
+    "sim_official_us": 32.36687183380127,
+    "leaderboard_top3": [
+      -0.99119,
+      -0.990299,
+      -0.986427
+    ]
+  }
+]

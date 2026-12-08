@@ -48,6 +48,13 @@ Raporti i plotë i projektit (në shqip), me përshkrimin e problemit, arkitektu
 verifikimin dhe rezultatet: [`docs/Raport_Programmable_Cubes.docx`](docs/Raport_Programmable_Cubes.docx)
 (Word) dhe [`docs/Raport_Programmable_Cubes.pdf`](docs/Raport_Programmable_Cubes.pdf) (PDF).
 
+## Benchmark
+
+`python scripts/benchmark.py` krahason algoritmet në të njëjtin problem: pa lëvizje, kërkim i
+rastësishëm (qasja e vjetër), greedy, greedy + endgame, greedy + endgame + gërmim dhe zgjidhjen
+më të mirë. Mat edhe shpejtësinë e simulatorit tonë kundrejt atij zyrtar. Rezultatet:
+[`results/benchmark.md`](results/benchmark.md).
+
 ## Si funksionon
 
 Versionet e para të projektit përdornin kërkim lokal të rastësishëm (*simulated annealing*
@@ -148,7 +155,7 @@ ProgrammableCubes/
 │   ├── endgame.py             gërmim / zhvendosje / lirim i urave për kubet e fundit
 │   ├── excavate.py            gërmimi i vrimave të mbyllura dhe lirimi i kubeve të ngecura
 │   └── prune.py               heq komandat e tepërta
-├── scripts/                   search.sh (kërkimi me seed, për të gjitha problemet), make_submissions.py
+├── scripts/                   search.sh (kërkimi me seed), benchmark.py, make_submissions.py
 ├── analysis/                  diagnostikim: analyze.py, diag2.py, diag_stuck.py, greedy_v1.py
 ├── tests/test_sim.py          simulatori kundrejt modelit zyrtar mbi komanda të rastësishme
 ├── results/
